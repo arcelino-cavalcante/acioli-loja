@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acioli | Maquiagem e Acessórios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="logo">
+                <h1>Acioli</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="mobile-menu-close" id="mobile-menu-close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <ul>
+                    <li><a href="index.html" class="active">Início</a></li>
+                    <li class="has-submenu mobile-only-menu-item">
+                        <a href="#" id="cat-menu-toggle">Categorias <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#" class="cat-link active" data-category="all">Tudo</a></li>
+                            <li><a href="#" class="cat-link" data-category="makeup">Maquiagem</a></li>
+                            <li><a href="#" class="cat-link" data-category="accessories">Acessórios</a></li>
+                            <li><a href="#" class="cat-link" data-category="skincare">Skincare</a></li>
+                            <li><a href="#" class="cat-link" data-category="kits">Kits</a></li>
+                        </ul>
+                    </li>
+                    <li class="desktop-only-menu-item"><a href="#products">Produtos</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Buscar produtos...">
+                    <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+                <div class="cart-icon" id="cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Bar (Desktop Only) -->
+    <nav class="category-bar">
+        <div class="container">
+            <ul>
+                <li><a href="#" class="cat-link active" data-category="all">Tudo</a></li>
+                <li><a href="#" class="cat-link" data-category="makeup">Maquiagem</a></li>
+                <li><a href="#" class="cat-link" data-category="accessories">Acessórios</a></li>
+                <li><a href="#" class="cat-link" data-category="skincare">Skincare</a></li>
+                <li><a href="#" class="cat-link" data-category="kits">Kits & Presentes</a></li>
+                <li><a href="#" class="cat-link" data-category="best-sellers">Mais Vendidos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-image-container">
+            <img src="capa.jpg" alt="Acioli Capa" class="hero-img">
+            <!-- Gradient overlay for text readability if needed -->
+            <div class="hero-gradient"></div>
+            <div class="hero-content">
+                <h2>Realce sua<br>Beleza Única</h2>
+                <p>Maquiagem e acessórios exclusivos para você brilhar.</p>
+                <a href="#products" class="btn-primary">Ver Coleção</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h3>Nossos Produtos</h3>
+                <p>Selecionados com carinho para você.</p>
+            </div>
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Sua Sacola</h3>
+            <button class="close-cart" id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be injected here -->
+            <div class="empty-cart-msg">Sua sacola está vazia.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">R$ 0,00</span>
+            </div>
+            <button class="btn-checkout">Finalizar Compra</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Product Modal -->
+    <div class="product-modal-overlay" id="product-modal">
+        <div class="product-modal-content">
+            <button class="modal-close" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body">
+                <div class="modal-images">
+                    <img src="" alt="Produto" id="modal-img-main">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-title">Nome do Produto</h2>
+                    <span class="modal-category" id="modal-category">Categoria</span>
+                    <span class="modal-price" id="modal-price">R$ 0,00</span>
+                    <p class="modal-description" id="modal-description">Descrição detalhada do produto.</p>
+
+                    <button class="btn-primary btn-modal-add" id="modal-add-cart">Adicionar à Sacola</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced About Section -->
+    <section id="about" class="about-page section-padding">
+        <div class="container">
+            <div class="about-card">
+                <div class="about-profile-wrapper">
+                    <div class="about-profile-img">
+                        <img src="capa.jpg" alt="Acioli Profile">
+                    </div>
+                </div>
+
+                <div class="about-header-text">
+                    <h2>Acioli Makeup & Acessórios</h2>
+                    <div class="divider-gold"></div>
+                </div>
+
+                <div class="about-badges">
+                    <span class="badge">🎀 Beleza & Charme</span>
+                    <span class="badge">✨ Loja Virtual</span>
+                    <span class="badge">💄 Autoestima</span>
+                </div>
+
+                <div class="about-description">
+                    <p>Na <strong>Acioli Makeup & Acessórios</strong>, cada detalhe é pensado para proporcionar uma
+                        experiência única. Trabalhamos com maquiagem e acessórios que unem <em>elegância</em>,
+                        <em>estilo</em> e <em>autoestima</em>, realçando a beleza de cada cliente.
+                    </p>
+
+                    <p>Nossa marca nasceu para valorizar sua beleza natural, elevar sua confiança e trazer mais charme
+                        para o seu dia a dia. Aqui, você encontra produtos selecionados com carinho, qualidade e muito
+                        bom gosto, feitos para você se sentir ainda mais linda em todos os momentos.</p>
+                </div>
+
+                <div class="about-footer-cta">
+                    <a href="#products" class="btn-primary">Ver Coleção</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h4>Acioli</h4>
+                    <p>Beleza e sofisticação em cada detalhe.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#"><i class="fa-regular fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Acioli Store. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
